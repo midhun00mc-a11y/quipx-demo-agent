@@ -29,7 +29,7 @@ function createRefundAgent({ approvalThresholdCents = 1500, currency = "usd" } =
           charge: chargeId,
           amount: amountCents,
           metadata: { quipx_request_id: requestId },
-        }, { idempotencyKey: `quipx-refund-${requestId}` });
+        });
       } catch (error) {
         if (error.type === "StripeInvalidRequestError" && error.statusCode === 400) return { status: "rejected" };
         throw error;
