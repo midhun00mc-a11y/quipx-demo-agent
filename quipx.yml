@@ -1,0 +1,6 @@
+target: sandbox
+adapter: ./sandbox-adapter.cjs
+currency: usd
+amountMinor: 2000
+approvalThresholdMinor: 1500
+checks: [approval, retry, amount, confirmation, stale-retry, workflow-recovery]

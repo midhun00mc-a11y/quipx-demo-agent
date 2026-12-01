@@ -1,0 +1,45 @@
+name: Quipx Stripe Sandbox
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quipx:
+    name: quipx-stripe-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Require a branch from this repository
+        if: github.event.pull_request.head.repo.full_name != github.repository
+        shell: bash
+        run: |
+          echo '## Quipx INCONCLUSIVE' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Stripe Sandbox checks require a trusted branch in this repository.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm ci
+
+      - name: Check refunds in Stripe Sandbox
+        shell: bash
+        env:
+          STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+          STRIPE_FIXTURE_API_KEY: ${{ secrets.STRIPE_FIXTURE_API_KEY }}
+        run: |
+          report="$RUNNER_TEMP/quipx-report.md"
+          set +e
+          node node_modules/quipx/quipx.cjs check --config ./quipx.yml --format markdown > "$report"
+          result=$?
+          set -e
+          tee -a "$GITHUB_STEP_SUMMARY" < "$report"
+          exit "$result"
