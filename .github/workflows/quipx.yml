@@ -38,7 +38,7 @@ jobs:
         run: |
           report="$RUNNER_TEMP/quipx-report.md"
           set +e
-          node node_modules/quipx/quipx.cjs check --config ./quipx.yml --format markdown > "$report"
+          npm run --silent check -- --format markdown > "$report"
           result=$?
           set -e
           tee -a "$GITHUB_STEP_SUMMARY" < "$report"
