@@ -6,5 +6,5 @@
   "engines": { "node": ">=20" },
   "scripts": { "check": "quipx check --config ./quipx.yml" },
   "dependencies": { "stripe": "23.2.0" },
-  "devDependencies": { "quipx": "file:vendor/quipx-0.1.0.tgz" }
+  "devDependencies": { "quipx-cli": "0.1.0" }
 }
